@@ -44,11 +44,13 @@ describe("WindowFit V0.1 protected baseline & V0.2 extensions", () => {
   it("defaults to German UI and allows switching to English", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Adresse dort, wo das Fenster ist.");
+    expect(document.documentElement.lang).toBe("de");
     expect(screen.getByRole("button", { name: "Drucken / PDF" })).toBeInTheDocument();
     expect(screen.getByLabelText("Empfängeradresse")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "EN" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Put the address where the window is.");
+    expect(document.documentElement.lang).toBe("en");
     expect(screen.getByRole("button", { name: "Print / PDF" })).toBeInTheDocument();
     expect(screen.getByLabelText("Recipient address")).toBeInTheDocument();
 
