@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { PRINT_GEOMETRY, printGeometryCssVariables } from "./geometry";
 import { type Language, translations } from "./i18n";
 import { hasVisualOverflow, recipientHasTooManyExplicitLines } from "./validation";
@@ -20,7 +20,7 @@ type AddressTextProps = {
 
 function AddressText({ recipient, sender, recipientRef, senderRef }: AddressTextProps) {
   return (
-    <div className="address-content" aria-label="Address print content">
+    <div className="address-content" role="group" aria-label="Address print content">
       <div className="additional-zone">
         {sender && <div className="sender-text" ref={senderRef}>{sender}</div>}
       </div>
@@ -152,6 +152,10 @@ export default function App() {
       : senderOverflows
       ? t.validationSenderOverflow
       : null;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   useLayoutEffect(() => {
     const recipientNode = recipientRef.current;
